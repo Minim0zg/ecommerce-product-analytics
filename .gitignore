@@ -1,0 +1,17 @@
+# Исходные данные и локальные выгрузки
+/data/
+*.csv
+*.csv.*
+*.sql.gz
+*.dump
+
+# Локальные настройки и заметки
+CONTEXT*.md
+.env
+.env.*
+!.env.example
+.dbeaver/
+.DS_Store
+.ipynb_checkpoints/
+.venv/
+__pycache__/
