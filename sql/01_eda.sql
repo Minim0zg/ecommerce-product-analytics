@@ -8,7 +8,7 @@ SELECT
     COUNT(*)                       AS total_events,
     COUNT(DISTINCT e.user_id)      AS unique_users,
     COUNT(DISTINCT e.user_session) AS unique_sessions,
-    COUNT(DISTINCT e.product_id)   AS unique_products,
+    COUNT(DISTINCT e.product_id)   AS uniслque_products,
     COUNT(DISTINCT e.category_id)  AS unique_categories,
     COUNT(DISTINCT e.brand)        AS unique_brands,
     MIN(e.event_time)              AS first_event_time,
@@ -26,7 +26,7 @@ FROM raw.events AS e
 GROUP BY e.event_type
 ORDER BY event_count DESC;
 
--- 3. Количество и доля пропусков по каждому полю.
+-- 3. Количество и доля пропусков по каждому полю.нет
 -- Сначала считаем NULL за один проход по таблице.
 WITH missing AS (
     SELECT
@@ -42,7 +42,7 @@ WITH missing AS (
         COUNT(*) FILTER (WHERE user_session IS NULL)  AS user_session_nulls
     FROM raw.events
 )
--- Выводим по одной строке на поле. Шесть знаков сохраняют редкие пропуски.
+-- Выводим по одной строке на поле
 SELECT
     f.column_name,
     f.null_count,
